@@ -8,6 +8,7 @@ import {
   output,
   EventEmitter,
 } from '@angular/core';
+import { User } from './user.model';
 
 // import { DUMMY_USERS } from '../dummy-users';
 
@@ -18,12 +19,6 @@ import {
 //   name: string;
 //   avatar: string;
 // };
-
-interface User {
-  id: string;
-  name: string;
-  avatar: string;
-}
 
 @Component({
   selector: 'app-user',
@@ -39,6 +34,7 @@ export class UserComponent {
   // @Input({ required: true }) avatar!: string;
   // @Input({ required: true }) name!: string;
   @Input({ required: true }) user!: User;
+  @Input({ required: true }) selected!: boolean;
   @Output() select = new EventEmitter();
   // select = output<string>(); // New method just replaces @Output, doesn't create a signal like input
 
